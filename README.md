@@ -11,9 +11,16 @@ A W25X40 Flash SPI memory driver written for FreeRTOS on STM32. The driver handl
 - Create a mutex
 ### CubeMX setup
 - Enable SPI as **Full-Duplex Master**
-- Make sure SPI global interrupt is *enabled* in the SPI page, NVIC settings![[img1.png]]
-- Enable DMA for SPI RX *and* TX![[img2.png]]
+- Make sure SPI global interrupt is *enabled* in the SPI page, NVIC settings
+
+<img src="img1.png"/>
+
+- Enable DMA for SPI RX *and* TX
+
+<img src="img2.png"/>
+  
 - Make sure that in the NVIC page, SPI global interrupt is *enabled*
+
 ### Code setup
 In the  `w25.h` file, set `spiSemaphore`, `flashMutex` and `FLASH_SPI_HANDLE` to the names given to the semaphore, mutex and SPI handle. For example:
 ```
